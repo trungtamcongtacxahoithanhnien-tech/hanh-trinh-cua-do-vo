@@ -10,4 +10,4 @@ Game chibi nhỏ chơi trên điện thoại, kể hành trình anh **Bùi Hữu
 
 Lễ cưới: Thứ Bảy, 19.12.2026, The Adora Grand View, 421 Ngô Gia Tự, Phường An Đông.
 
-Toàn bộ game nằm trong một file `index.html`. Nhân vật chibi được vẽ bằng Gemini.
+Code game nằm trong `index.html`, hình ảnh nằm trong thư mục `assets/`. Nhân vật, đồ vật và hình nền được vẽ bằng Gemini.
