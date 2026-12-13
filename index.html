@@ -73,6 +73,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .db{position:relative;width:100%;min-height:31cqw;background:var(--paper);border-radius:5cqw;padding:4cqw 4.4cqw 6cqw;display:flex;gap:3.4cqw;align-items:flex-start;border:.8cqw solid var(--wine2);box-shadow:0 1.6cqw 0 rgba(60,8,20,.35);animation:pop .25s}
 .pt{flex:none;width:19cqw;height:19cqw;border-radius:50%;background:var(--blush);overflow:hidden;border:.7cqw solid var(--pink)}
 .pt img{display:block;width:100%;transform:scale(1.55) translateY(-7%);transform-origin:50% 0}
+.pt img.real,.av img.real{transform:none;height:100%;object-fit:cover}
 .dt{flex:1}
 .dt b{display:block;font:800 4.8cqw/1.1 var(--hd);color:var(--pink);margin:.6cqw 0 1cqw}
 .dt p{margin:0;font-size:4.3cqw;line-height:1.45}
@@ -315,6 +316,7 @@ resize();addEventListener('resize',resize);
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const FONT='"Baloo 2","Be Vietnam Pro",sans-serif';
 const NAMES={groom:'Hồng Hải',bride:'Hoàng Oanh',dad:'Bố vợ',mom:'Mẹ vợ'};
+const REAL={groom:'assets/real_groom.webp',bride:'assets/real_bride.webp'};for(const k in REAL)new Image().src=REAL[k];
 
 /* ---------- sprites ---------- */
 function artKey(who,pose,face){
@@ -543,7 +545,7 @@ function story(bg,cast,lines,done){
     const[who,face,text,pose]=lines[i];
     if(who&&cs[who]){cs[who].face=face;if(pose){cs[who].pose=pose;if(pose.startsWith('bike'))cs[who].h=150}}
     dlg.classList.toggle('nar',!who);$('dname').textContent=NAMES[who]||'';
-    if(who)$('dimg').src=spr(who,'stand',face).url;
+    if(who){const r=!!REAL[who];$('dimg').src=r?REAL[who]:spr(who,'stand',face).url;$('dimg').classList.toggle('real',r)}
     full=text;let n=0;$('dtext').textContent='';sfx('blip');
     tm=setInterval(()=>{n+=2;$('dtext').textContent=full.slice(0,n);if(n%8===0)sfx('blip');if(n>=full.length){clearInterval(tm);tm=null}},30);
   };
@@ -615,7 +617,7 @@ function Chat(win,fail){
   const box=$('msgs'),chs=$('chs');box.innerHTML='';chs.innerHTML='';$('chat').classList.add('on');$('hud').classList.remove('on');
   let aff=30,r=0,dead=0;
   const setAff=()=>{$('affv').textContent=aff;$('affb').style.width=aff+'%'};setAff();
-  const av=f=>{$('chav').src=spr('bride','stand',f).url};av('normal');
+  const av=()=>{$('chav').src=REAL.bride;$('chav').classList.add('real')};av();
   const add=(t,cls)=>{const m=document.createElement('div');m.className='m '+cls;m.textContent=t;box.appendChild(m);box.scrollTop=box.scrollHeight;return m};
   const typing=()=>{const m=document.createElement('div');m.className='m l ty';m.innerHTML='<i></i><i></i><i></i>';box.appendChild(m);box.scrollTop=box.scrollHeight;return m};
   const dv=document.createElement('div');dv.className='dv';dv.textContent='Hôm nay';box.appendChild(dv);
