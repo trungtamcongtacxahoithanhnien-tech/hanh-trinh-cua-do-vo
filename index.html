@@ -305,8 +305,8 @@ function chibiSVG(who, pose = 'stand', face = 'normal') {
 <script>
 {
 const ART={"groom_stand":{"f":1.004,"u":"assets/groom_stand.webp"},"groom_run":{"f":0.98,"u":"assets/groom_run.webp"},"groom_cheer":{"f":1.004,"u":"assets/groom_cheer.webp"},"groom_kneel":{"f":0.917,"u":"assets/groom_kneel.webp"},"groom_kiss":{"f":1.004,"u":"assets/groom_kiss.webp"},"groom_thumb":{"f":1.002,"u":"assets/groom_thumb.webp"},"groom_shock":{"f":1.0,"u":"assets/groom_shock.webp"},"groom_rose":{"f":1.002,"u":"assets/groom_rose.webp"},"bride_stand":{"f":1.009,"u":"assets/bride_stand.webp"},"bride_shy":{"f":1.0,"u":"assets/bride_shy.webp"},"bride_angry":{"f":1.002,"u":"assets/bride_angry.webp"},"bride_happy":{"f":1.0,"u":"assets/bride_happy.webp"},"bride_kiss":{"f":0.998,"u":"assets/bride_kiss.webp"},"bride_wink":{"f":1.0,"u":"assets/bride_wink.webp"},"bride_excited":{"f":1.0,"u":"assets/bride_excited.webp"},"bride_toss":{"f":1.0,"u":"assets/bride_toss.webp"},"dad_stand":{"f":1.004,"u":"assets/dad_stand.webp"},"dad_happy":{"f":1.004,"u":"assets/dad_happy.webp"},"dad_worry":{"f":0.996,"u":"assets/dad_worry.webp"},"mom_stand":{"f":1.0,"u":"assets/mom_stand.webp"},"mom_happy":{"f":1.0,"u":"assets/mom_happy.webp"},"mom_worry":{"f":1.0,"u":"assets/mom_worry.webp"}};
-const ASSETS={"bg_city":{"u":"assets/bg_city.webp","gy":0.95,"pan":1,"split":0.815},"bg_date":{"u":"assets/bg_date.webp","gy":0.86},"bg_room":{"u":"assets/bg_room.webp","gy":0.8},"bg_night":{"u":"assets/bg_night.webp","gy":0.86},"it_banana":{"u":"assets/it_banana.webp"},"it_basket":{"u":"assets/it_basket.webp"},"it_bear":{"u":"assets/it_bear.webp"},"it_bomb":{"u":"assets/it_bomb.webp"},"it_bubble":{"u":"assets/it_bubble.webp"},"it_cake":{"u":"assets/it_cake.webp"},"it_clock":{"u":"assets/it_clock.webp"},"it_cone":{"u":"assets/it_cone.webp"},"it_cup":{"u":"assets/it_cup.webp"},"it_flower":{"u":"assets/it_flower.webp"},"it_heart":{"u":"assets/it_heart.webp"},"it_phone":{"u":"assets/it_phone.webp"},"it_rose":{"u":"assets/it_rose.webp"},"it_table":{"u":"assets/it_table.webp"},"it_tea":{"u":"assets/it_tea.webp"},"it_teapot":{"u":"assets/it_teapot.webp"}};
-const W=400,H=640,GY=552;
+const ASSETS={"bg_city":{"u":"assets/bg_city.webp","gy":0.885,"pan":1,"split":0.815},"bg_date":{"u":"assets/bg_date.webp","gy":0.86},"bg_room":{"u":"assets/bg_room.webp","gy":0.8},"bg_night":{"u":"assets/bg_night.webp","gy":0.86},"it_banana":{"u":"assets/it_banana.webp"},"it_basket":{"u":"assets/it_basket.webp"},"it_bear":{"u":"assets/it_bear.webp"},"it_bomb":{"u":"assets/it_bomb.webp"},"it_bubble":{"u":"assets/it_bubble.webp"},"it_cake":{"u":"assets/it_cake.webp"},"it_clock":{"u":"assets/it_clock.webp"},"it_cone":{"u":"assets/it_cone.webp"},"it_cup":{"u":"assets/it_cup.webp"},"it_flower":{"u":"assets/it_flower.webp"},"it_heart":{"u":"assets/it_heart.webp"},"it_phone":{"u":"assets/it_phone.webp"},"it_rose":{"u":"assets/it_rose.webp"},"it_table":{"u":"assets/it_table.webp"},"it_tea":{"u":"assets/it_tea.webp"},"it_teapot":{"u":"assets/it_teapot.webp"}};
+const W=400,H=640,GY=552;const BIKE=!!ART.bike_ride;
 const $=id=>document.getElementById(id);
 const cv=$('cv'),c=cv.getContext('2d');
 let dpr=1;
@@ -318,7 +318,7 @@ const NAMES={groom:'Hồng Hải',bride:'Hoàng Oanh',dad:'Bố vợ',mom:'Mẹ 
 
 /* ---------- sprites ---------- */
 function artKey(who,pose,face){
-  if(who==='groom'){if(pose==='kneel')return'groom_kneel';if(pose==='cheer'||pose==='jump')return'groom_cheer';if(pose&&pose.startsWith('run'))return'groom_run';
+  if(who==='groom'){if(pose&&pose.startsWith('bike'))return{bike:'bike_ride',bikejump:'bike_jump',bikehit:'bike_shock',bikestop:'bike_stop'}[pose];if(pose==='kneel')return'groom_kneel';if(pose==='cheer'||pose==='jump')return'groom_cheer';if(pose&&pose.startsWith('run'))return'groom_run';
     return{shock:'groom_shock',nervous:'groom_shock',kiss:'groom_kiss',thumb:'groom_thumb',rose:'groom_rose'}[face]||'groom_stand'}
   if(who==='bride')return{angry:'bride_angry',shy:'bride_shy',nervous:'bride_shy',happy:'bride_happy',kiss:'bride_kiss',wink:'bride_wink',excited:'bride_excited',toss:'bride_toss'}[face]||(pose==='cheer'?'bride_happy':'bride_stand');
   if(who==='dad'||who==='mom')return who+'_'+({happy:'happy',nervous:'worry',angry:'worry',shock:'worry'}[face]||'stand');
@@ -455,7 +455,7 @@ function confetti(n=60){for(let i=0;i<n;i++)P.push({x:rnd(0,W),y:rnd(-200,-10),v
 function firework(x,y){const col=pick(['#ff8fb1','#ffd84a','#ff5c8a','#fff','#9fd8ff']);for(let i=0;i<36;i++){const a=i/36*6.283,v=rnd(120,175);P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:70,life:1.25,t:0,kind:'spark',s:3.2,col})}}
 function popTxt(x,y,s,col='#fb3570'){P.push({x,y,vx:0,vy:-70,g:0,life:.9,t:0,kind:'txt',s,col})}
 function stepP(dt){for(let i=P.length;i--;){const p=P[i];p.t+=dt;if(p.t>=p.life){P.splice(i,1);continue}p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;if(p.kind==='conf')p.vx+=Math.sin(p.t*4+p.r)*20*dt}}
-function drawP(){for(const p of P){const a=1-p.t/p.life;c.globalAlpha=Math.min(1,a*1.6);if(p.kind==='heart')heart(p.x,p.y,p.s,p.col);else if(p.kind==='conf'){c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.col;c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()}else if(p.kind==='txt')txt(p.s,p.x,p.y,22,p.col,'center','#fff');else{c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.s*a+1,0,7);c.fill()}}c.globalAlpha=1}
+function drawP(){for(const p of P){const a=1-p.t/p.life;c.globalAlpha=Math.min(1,a*1.6);if(p.kind==='heart')heart(p.x,p.y,p.s,p.col);else if(p.kind==='conf'){c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.col;c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()}else if(p.kind==='txt')txt(p.s,p.x,p.y,22,p.col,'center','#fff');else if(p.kind==='puff'){c.fillStyle='rgba(255,246,240,.7)';c.beginPath();c.arc(p.x,p.y,p.s*(1+p.t*3),0,7);c.fill()}else{c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.s*a+1,0,7);c.fill()}}c.globalAlpha=1}
 
 /* ---------- audio ---------- */
 let AC=null,muted=false;
@@ -472,7 +472,8 @@ function sfx(n,v=0){if(muted)return;switch(n){
   case'win':[523,659,784,1046].forEach((f,i)=>tone(f,.26,'triangle',.12,i*.11));break;
   case'lose':[392,330,262].forEach((f,i)=>tone(f,.28,'triangle',.1,i*.15));break;
   case'tick':tone(300+v*7,.07,'triangle',.1);break;
-  case'pop':tone(150,.3,'triangle',.05,0,60);break}}
+  case'pop':tone(150,.3,'triangle',.05,0,60);break;
+  case'vroom':tone(70,.45,'sawtooth',.05,0,160);tone(140,.35,'square',.025,.05,260);break}}
 function chorus(){const N={G4:392,B4:494,C5:523,D5:587,E5:659,F5:698};const seq=[['G4',1],['C5',.75],['C5',.25],['C5',2],['G4',1],['D5',.75],['B4',.25],['C5',2],['G4',1],['C5',.75],['F5',.25],['F5',1.5],['E5',.5],['D5',.75],['C5',.25],['B4',.75],['C5',.25],['D5',2.5]];let t=.3;const b=.43;for(const[n,d]of seq){tone(N[n],d*b*.95,'triangle',.11,t);tone(N[n]/2,d*b*.95,'sine',.05,t);t+=d*b}}
 function sndIcon(){$('sndOn').style.display=muted?'none':'';$('sndOff').style.display=muted?'':'none'}
 $('bSnd').onclick=()=>{muted=!muted;sndIcon();if(!muted)sfx('tap')};
@@ -480,11 +481,11 @@ $('bSnd').onclick=()=>{muted=!muted;sndIcon();if(!muted)sfx('tap')};
 /* ---------- story data ---------- */
 const CH=[
  {n:'Tiếng sét ái tình',bg:'city',
-  how:'Chạm màn hình để nhảy, chạm thêm lần nữa khi đang bay để nhảy cao hơn. Nhặt tim, né cọc giao thông, vỏ chuối và đừng nhảy trúng bong bóng "Đã xem". Chạy tới chỗ Oanh là qua màn!',
+  how:(BIKE?'Anh Hải phóng R15 tới gặp Oanh! Chạm màn hình để bốc đầu nhảy, chạm thêm lần nữa khi đang bay để nhảy cao hơn.':'Chạm màn hình để nhảy, chạm thêm lần nữa khi đang bay để nhảy cao hơn.')+' Nhặt tim, né cọc giao thông, vỏ chuối và đừng nhảy trúng bong bóng "Đã xem". Tới được chỗ Oanh là qua màn!',
   cast:{groom:{x:140,pose:'stand',face:'normal'}},
-  pre:[['','','Sài Gòn một chiều đầy nắng, có chàng trai tên Bùi Hữu Hồng Hải.'],['','','Bỗng một nụ cười ở phía xa làm tim anh lỡ mất một nhịp...'],['groom','happy','Là cô ấy! Phải chạy tới làm quen bằng được!','run1']],
-  post:[['groom','normal','Chào bạn... mình là Hải. Cho mình xin Zalo được không?','stand'],['bride','shy','Ơ... mình là Oanh. Nè, quét mã đi.'],['','','Có Zalo rồi! Nhưng từ "có Zalo" tới "có người yêu" còn cả một chặng đường...']],
-  castPost:{groom:{x:130,pose:'stand',face:'shock'},bride:{x:280,pose:'stand',face:'shy'}},game:Runner},
+  pre:[['','','Sài Gòn một chiều đầy nắng, có chàng trai tên Bùi Hữu Hồng Hải.'],['','','Bỗng một nụ cười ở phía xa làm tim anh lỡ mất một nhịp...'],['groom','happy',BIKE?'Là cô ấy! Lên R15 phóng tới làm quen liền!':'Là cô ấy! Phải chạy tới làm quen bằng được!',BIKE?'bike':'run1']],
+  post:[['groom','normal','Chào bạn... mình là Hải. Cho mình xin Zalo được không?'],['bride','shy','Ơ... mình là Oanh. Nè, quét mã đi.'],['','','Có Zalo rồi! Nhưng từ "có Zalo" tới "có người yêu" còn cả một chặng đường...']],
+  castPost:{groom:BIKE?{x:116,pose:'bikestop',face:'normal',h:136}:{x:130,pose:'stand',face:'shock'},bride:{x:290,pose:'stand',face:'shy',dy:36}},game:Runner},
  {n:'Nhắn tin thả thính',bg:'room',
   how:'Oanh nhắn tới, Hải chọn câu trả lời. Trả lời khéo thì thiện cảm tăng, lỡ lời là Oanh dỗi. Đủ 70 điểm thiện cảm sau 5 tin nhắn là qua màn.',
   cast:{groom:{x:200,pose:'stand',face:'shock'}},
@@ -531,7 +532,7 @@ function hideAll(){for(const o of ovs)$(o).classList.remove('on');$('hud').class
 function card(tag,title,text,btns,extra){$('ctag').textContent=tag;$('ctitle').textContent=title;$('ctext').textContent=text;const ex=$('cextra');ex.innerHTML='';if(extra)ex.appendChild(extra);const b=$('cbtns');b.innerHTML='';for(const[l,f,cls]of btns){const e=document.createElement('button');e.className='btn '+(cls||'');e.textContent=l;e.onclick=()=>{sfx('tap');f()};b.appendChild(e)}$('card').classList.add('on')}
 const hideCard=()=>$('card').classList.remove('on');
 
-function stageScene(bg,cast){const cs=cast;return{cs,draw(t){BG[bg](0,t);for(const k in cs){const o=cs[k];shadow(o.x,GY,o.pose==='kneel'?50:42);drawChar(k,o.pose,o.face,o.x,GY+(o.pose==='kneel'?0:Math.sin(t*2.6+o.x)*1.2),o.h||(k==='dad'||k==='mom'?176:190))}}}}
+function stageScene(bg,cast){const cs=cast;return{cs,draw(t){BG[bg](0,t);for(const k in cs){const o=cs[k],gy=GY+(o.dy||0);shadow(o.x,gy,o.pose==='kneel'?50:42);drawChar(k,o.pose,o.face,o.x,gy+(o.pose==='kneel'?0:Math.sin(t*2.6+o.x)*1.2),o.h||(k==='dad'||k==='mom'?176:190))}}}}
 function story(bg,cast,lines,done){
   const cs=JSON.parse(JSON.stringify(cast));scene=stageScene(bg,cs);
   if(!lines||!lines.length){done&&done();return}
@@ -540,7 +541,7 @@ function story(bg,cast,lines,done){
     if(tm){clearInterval(tm);tm=null;$('dtext').textContent=full;return}
     i++;if(i>=lines.length){dlg.classList.remove('on');dlg.onclick=null;G.adv=null;done&&done();return}
     const[who,face,text,pose]=lines[i];
-    if(who&&cs[who]){cs[who].face=face;if(pose)cs[who].pose=pose}
+    if(who&&cs[who]){cs[who].face=face;if(pose){cs[who].pose=pose;if(pose.startsWith('bike'))cs[who].h=136}}
     dlg.classList.toggle('nar',!who);$('dname').textContent=NAMES[who]||'';
     if(who)$('dimg').src=spr(who,'stand',face).url;
     full=text;let n=0;$('dtext').textContent='';sfx('blip');
@@ -571,10 +572,10 @@ function titleScene(){const hs=[];return{update(dt){if(Math.random()<dt*2.4)hs.p
 /* ===== Chapter 1: runner ===== */
 function Runner(win,fail){
   const s={x:96,y:GY,vy:0,j:0,dist:0,goal:5600,sp:230,off:0,lives:3,inv:0,hearts:0,obs:[],its:[],ot:1.6,it:.8,end:0,et:0,bx:W+90,t:0,over:0};
-  const hb=()=>({x:s.x-17,y:s.y-82,w:34,h:78});
+  const hb=()=>BIKE?{x:s.x-36,y:s.y-84,w:72,h:80}:{x:s.x-17,y:s.y-82,w:34,h:78};if(BIKE)sfx('vroom');
   const ov=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
   return{game:1,
-    down(){if(s.end||s.over)return;if(s.j<2){s.vy=s.j?-650:-760;s.j++;sfx('jump');burst(s.x,s.y,3,'spark')}},
+    down(){if(s.end||s.over)return;if(s.j<2){s.vy=s.j?-650:-760;s.j++;sfx(BIKE?'vroom':'jump');burst(s.x,s.y,3,'spark')}},
     update(dt){
       s.t+=dt;if(s.inv>0)s.inv-=dt;
       if(s.end<2){if(!s.end)s.sp=Math.min(345,230+s.dist/45);s.dist+=s.sp*dt;s.off+=s.sp*dt}
@@ -586,21 +587,23 @@ function Runner(win,fail){
       if(s.end===1){s.bx-=s.sp*dt;if(s.bx<300){s.bx=300;s.end=2;s.sp=0}}
       if(s.end===2&&s.y>=GY){s.et+=dt;if(s.et>.5&&!s.over){s.over=1;G.st.hearts=s.hearts;win()}}
       s.vy+=2300*dt;s.y+=s.vy*dt;if(s.y>=GY){s.y=GY;s.vy=0;s.j=0}
+      if(BIKE&&s.end<2&&s.y>=GY&&Math.random()<dt*18)P.push({x:s.x-52,y:GY-6,vx:-rnd(40,90),vy:-rnd(10,30),g:0,life:.5,t:0,kind:'puff',s:rnd(4,7),col:'#fff',r:0,vr:0});
       const h=hb();
       for(let i=s.obs.length;i--;){const o=s.obs[i];o.x-=s.sp*dt;if(o.x<-80){s.obs.splice(i,1);continue}
         if(s.inv<=0&&!s.over){const b=o.k==='cone'?{x:o.x-11,y:GY-36,w:22,h:36}:o.k==='banana'?{x:o.x-15,y:GY-11,w:30,h:11}:{x:o.x-36,y:o.y-16,w:72,h:32};
           if(ov(h,b)){s.lives--;s.inv=1.3;sfx('hurt');shake(9);popTxt(s.x,s.y-110,o.k==='seen'?'Bị seen rồi...':'Ui da!','#8f1830');if(s.lives<=0){s.over=1;setTimeout(()=>fail('Hải hết dũng khí giữa đường mất rồi. Nhớ né chướng ngại và đừng nhảy trúng bong bóng "Đã xem" nha!'),500)}}}}
-      for(let i=s.its.length;i--;){const o=s.its[i];o.x-=s.sp*dt;if(o.x<-30){s.its.splice(i,1);continue}if(Math.abs(o.x-s.x)<30&&o.y>s.y-96&&o.y<s.y+10){s.its.splice(i,1);s.hearts++;sfx('coin');burst(o.x,o.y,5)}}
+      for(let i=s.its.length;i--;){const o=s.its[i];o.x-=s.sp*dt;if(o.x<-30){s.its.splice(i,1);continue}if(Math.abs(o.x-s.x)<(BIKE?46:30)&&o.y>s.y-(BIKE?100:96)&&o.y<s.y+10){s.its.splice(i,1);s.hearts++;sfx('coin');burst(o.x,o.y,5)}}
     },
     draw(t){
       bgCity(s.off,t);
       for(const o of s.its)drawItem('heart',o.x,o.y+Math.sin(t*5+o.x*.05)*3,0,.85);
       for(const o of s.obs){if(o.k==='seen')seenBubble(o.x,o.y+Math.sin(t*3+o.x*.02)*4);else{shadow(o.x,GY,18);drawItem(o.k,o.x,GY)}}
-      if(s.end){shadow(s.bx,GY,46);drawChar('bride','stand','shy',s.bx,GY,118)}
-      const air=s.y<GY-1;shadow(s.x,GY,clamp(36-(GY-s.y)*.12,14,36));
+      if(s.end){shadow(s.bx,GY+36,46);drawChar('bride','stand','shy',s.bx,GY+36,118)}
+      const air=s.y<GY-1;shadow(s.x,GY,clamp((BIKE?56:36)-(GY-s.y)*.12,14,BIKE?56:36));
       const blink=s.inv>0&&Math.floor(s.t*16)%2;
       const run=s.end<2,ph=Math.floor(s.t*9)%2;
-      drawChar('groom',s.inv>.75?'stand':air?'jump':run?(ph?'run1':'run2'):'stand',s.inv>.75?'shock':'happy',s.x,s.y+(run&&!air?(ph?-3:0):0),112,{alpha:blink?.35:1,rot:run&&!air?(ph?.05:-.03):0});
+      if(BIKE){const bp=s.inv>.75?'bikehit':air?'bikejump':run?'bike':'bikestop';drawChar('groom',bp,'happy',s.x,s.y+(bp==='bike'?Math.sin(s.t*45)*1.2:0),118,{alpha:blink?.35:1,rot:bp==='bikehit'?Math.sin(s.t*30)*.08:air?-.06:0})}
+      else drawChar('groom',s.inv>.75?'stand':air?'jump':run?(ph?'run1':'run2'):'stand',s.inv>.75?'shock':'happy',s.x,s.y+(run&&!air?(ph?-3:0):0),112,{alpha:blink?.35:1,rot:run&&!air?(ph?.05:-.03):0});
       topBar(0);
       pill(12,54,154,34);for(let i=0;i<3;i++)heart(32+i*26,71,22,i<s.lives?'#fb3570':'rgba(143,24,48,.2)');txt('× '+s.hearts,128,71,17,'#8f1830');
       pill(174,54,154,34);meter(186,66,96,10,s.dist/s.goal);headIcon('bride','shy',308,71,26);
