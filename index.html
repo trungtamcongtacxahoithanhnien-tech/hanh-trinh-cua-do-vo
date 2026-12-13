@@ -317,7 +317,7 @@ function chibiSVG(who, pose = 'stand', face = 'normal') {
 </script>
 <script>
 {
-const ART={"groom_stand":{"f":1.004,"u":"assets/groom_stand.webp"},"groom_run":{"f":0.98,"u":"assets/groom_run.webp"},"groom_cheer":{"f":1.004,"u":"assets/groom_cheer.webp"},"groom_kneel":{"f":0.917,"u":"assets/groom_kneel.webp"},"groom_kiss":{"f":1.004,"u":"assets/groom_kiss.webp"},"groom_thumb":{"f":1.002,"u":"assets/groom_thumb.webp"},"groom_shock":{"f":1.0,"u":"assets/groom_shock.webp"},"groom_rose":{"f":1.002,"u":"assets/groom_rose.webp"},"bride_stand":{"f":1.009,"u":"assets/bride_stand.webp"},"bride_shy":{"f":1.0,"u":"assets/bride_shy.webp"},"bride_angry":{"f":1.002,"u":"assets/bride_angry.webp"},"bride_happy":{"f":1.0,"u":"assets/bride_happy.webp"},"bride_kiss":{"f":0.998,"u":"assets/bride_kiss.webp"},"bride_wink":{"f":1.0,"u":"assets/bride_wink.webp"},"bride_excited":{"f":1.0,"u":"assets/bride_excited.webp"},"bride_toss":{"f":1.0,"u":"assets/bride_toss.webp"},"dad_stand":{"f":1.004,"u":"assets/dad_stand.webp"},"dad_happy":{"f":1.004,"u":"assets/dad_happy.webp"},"dad_worry":{"f":0.996,"u":"assets/dad_worry.webp"},"mom_stand":{"f":1.0,"u":"assets/mom_stand.webp"},"mom_happy":{"f":1.0,"u":"assets/mom_happy.webp"},"mom_worry":{"f":1.0,"u":"assets/mom_worry.webp"},"bike_ride":{"f":0.995,"u":"assets/bike_ride.webp"},"bike_jump":{"f":1.018,"u":"assets/bike_jump.webp"},"bike_shock":{"f":0.984,"u":"assets/bike_shock.webp"},"bike_stop":{"f":1.005,"u":"assets/bike_stop.webp"},"npcA_stand":{"f":0.994,"u":"assets/npcA_stand.webp"},"npcB_stand":{"f":1.009,"u":"assets/npcB_stand.webp"},"npcC_stand":{"f":1.001,"u":"assets/npcC_stand.webp"},"npcA_happy":{"f":0.994,"u":"assets/npcA_happy.webp"},"npcB_happy":{"f":1.003,"u":"assets/npcB_happy.webp"},"npcC_happy":{"f":0.999,"u":"assets/npcC_happy.webp"},"groom_bow":{"f":0.96,"u":"assets/groom_bow.webp"}};
+const ART={"groom_stand":{"f":1.004,"u":"assets/groom_stand.webp"},"groom_run":{"f":0.98,"u":"assets/groom_run.webp"},"groom_cheer":{"f":1.004,"u":"assets/groom_cheer.webp"},"groom_kneel":{"f":0.917,"u":"assets/groom_kneel.webp"},"groom_kiss":{"f":1.004,"u":"assets/groom_kiss.webp"},"groom_thumb":{"f":1.002,"u":"assets/groom_thumb.webp"},"groom_shock":{"f":1.0,"u":"assets/groom_shock.webp"},"groom_rose":{"f":1.002,"u":"assets/groom_rose.webp"},"bride_stand":{"f":1.009,"u":"assets/bride_stand.webp"},"bride_shy":{"f":1.0,"u":"assets/bride_shy.webp"},"bride_angry":{"f":1.002,"u":"assets/bride_angry.webp"},"bride_happy":{"f":1.0,"u":"assets/bride_happy.webp"},"bride_kiss":{"f":0.998,"u":"assets/bride_kiss.webp"},"bride_wink":{"f":1.0,"u":"assets/bride_wink.webp"},"bride_excited":{"f":1.0,"u":"assets/bride_excited.webp"},"bride_toss":{"f":1.0,"u":"assets/bride_toss.webp"},"dad_stand":{"f":1.004,"u":"assets/dad_stand.webp"},"dad_happy":{"f":1.004,"u":"assets/dad_happy.webp"},"dad_worry":{"f":0.996,"u":"assets/dad_worry.webp"},"mom_stand":{"f":1.0,"u":"assets/mom_stand.webp"},"mom_happy":{"f":1.0,"u":"assets/mom_happy.webp"},"mom_worry":{"f":1.0,"u":"assets/mom_worry.webp"},"bike_ride":{"f":0.995,"u":"assets/bike_ride.webp"},"bike_jump":{"f":1.018,"u":"assets/bike_jump.webp"},"bike_shock":{"f":0.984,"u":"assets/bike_shock.webp"},"bike_stop":{"f":1.005,"u":"assets/bike_stop.webp"},"groom_bow":{"f":0.96,"u":"assets/groom_bow.webp"}};
 const ASSETS={"bg_city":{"u":"assets/bg_city.webp","gy":0.885,"pan":1,"split":0.815},"bg_date":{"u":"assets/bg_date.webp","gy":0.86},"bg_room":{"u":"assets/bg_room.webp","gy":0.8},"bg_night":{"u":"assets/bg_night.webp","gy":0.86},"it_banana":{"u":"assets/it_banana.webp"},"it_basket":{"u":"assets/it_basket.webp"},"it_bear":{"u":"assets/it_bear.webp"},"it_bomb":{"u":"assets/it_bomb.webp"},"it_bubble":{"u":"assets/it_bubble.webp"},"it_cake":{"u":"assets/it_cake.webp"},"it_clock":{"u":"assets/it_clock.webp"},"it_cone":{"u":"assets/it_cone.webp"},"it_cup":{"u":"assets/it_cup.webp"},"it_flower":{"u":"assets/it_flower.webp"},"it_heart":{"u":"assets/it_heart.webp"},"it_phone":{"u":"assets/it_phone.webp"},"it_rose":{"u":"assets/it_rose.webp"},"it_table":{"u":"assets/it_table.webp"},"it_tea":{"u":"assets/it_tea.webp"},"it_teapot":{"u":"assets/it_teapot.webp"}};
 const W=400,H=640,GY=552;const BIKE=!!ART.bike_ride;
 const $=id=>document.getElementById(id);
@@ -500,8 +500,8 @@ $('bSnd').onclick=()=>{muted=!muted;sndIcon();if(!muted)sfx('tap')};
 const CH=[
  {n:'Tiếng sét ái tình',bg:'city',
   how:(BIKE?'Anh Hải phóng R15 tới gặp Oanh! Chạm màn hình để bốc đầu nhảy, chạm thêm lần nữa khi đang bay để nhảy cao hơn.':'Chạm màn hình để nhảy, chạm thêm lần nữa khi đang bay để nhảy cao hơn.')+' Nhặt tim, né cọc giao thông, vỏ chuối và đừng nhảy trúng bong bóng "Đã xem". Tới được chỗ Oanh là qua màn!',
-  cast:{npcA:{x:64,pose:'stand',face:'happy',dy:36,h:160},groom:{x:200,pose:'stand',face:'normal',dy:36},npcB:{x:338,pose:'stand',face:'happy',dy:36,h:160}},
-  pre:[['','','Sài Gòn một chiều đầy nắng. Bùi Hữu Hồng Hải, cán bộ Hội Liên hiệp Thanh niên TP.HCM, vừa xong một ngày làm việc.'],['npcA','happy','Anh Hải ơi, đi tình nguyện khắp nơi rồi, bao giờ mới "tình nguyện" làm chồng ai đây?'],['npcB','happy','Đúng đó! Cả Hội đang chờ ăn cưới anh nè!'],['groom','shy','Từ từ mà... duyên tới thì tới thôi.'],['','','Đúng lúc đó, một nụ cười ở phía xa làm tim anh lỡ mất một nhịp...'],['groom','happy',BIKE?'Là cô ấy! Lên R15 phóng tới làm quen liền!':'Là cô ấy! Phải chạy tới làm quen bằng được!',BIKE?'bike':'run1']],
+  cast:{groom:{x:150,pose:'stand',face:'normal',dy:36}},
+  pre:[['','','Sài Gòn một chiều đầy nắng, có chàng trai tên Bùi Hữu Hồng Hải.'],['','','Bỗng một nụ cười ở phía xa làm tim anh lỡ mất một nhịp...'],['groom','happy',BIKE?'Là cô ấy! Lên R15 phóng tới làm quen liền!':'Là cô ấy! Phải chạy tới làm quen bằng được!',BIKE?'bike':'run1']],
   post:[['groom','normal','Chào bạn... mình là Hải. Cho mình xin Zalo được không?'],['bride','shy','Ơ... mình là Oanh. Nè, quét mã đi.'],['','','Có Zalo rồi! Nhưng từ "có Zalo" tới "có người yêu" còn cả một chặng đường...']],
   castPost:{groom:BIKE?{x:122,pose:'bikestop',face:'normal',h:150}:{x:130,pose:'stand',face:'shock'},bride:{x:296,pose:'stand',face:'shy',dy:36}},game:Runner},
  {n:'Nhắn tin thả thính',bg:'room',
@@ -590,7 +590,7 @@ function titleScene(){const hs=[];return{update(dt){if(Math.random()<dt*2.4)hs.p
 
 /* ===== Chapter 1: runner ===== */
 function Runner(win,fail){
-  const s={fans:[],fanAt:[1500,3300],x:BIKE?104:96,y:GY,vy:0,j:0,dist:0,goal:location.hash==='#testshort'?900:5600,sp:230,off:0,lives:3,inv:0,hearts:0,obs:[],its:[],ot:1.6,it:.8,end:0,et:0,bx:W+90,t:0,over:0};
+  const s={x:BIKE?104:96,y:GY,vy:0,j:0,dist:0,goal:location.hash==='#testshort'?900:5600,sp:230,off:0,lives:3,inv:0,hearts:0,obs:[],its:[],ot:1.6,it:.8,end:0,et:0,bx:W+90,t:0,over:0};
   const hb=()=>BIKE?{x:s.x-42,y:s.y-90,w:84,h:86}:{x:s.x-17,y:s.y-82,w:34,h:78};if(BIKE)sfx('vroom');
   if(window.__G)window.__G.run=s;
   const ov=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
@@ -604,8 +604,6 @@ function Runner(win,fail){
         s.it-=dt;if(s.it<=0&&s.dist<s.goal-300){const hy=pick([GY-46,GY-110,GY-110,GY-175]);const n=Math.random()<.35?3:1;for(let i=0;i<n;i++)s.its.push({x:W+30+i*34,y:hy-(n>1?Math.sin(i/2*3.14)*24:0)});s.it=rnd(.7,1.3)}
         if(s.dist>=s.goal){s.end=1}
       }
-      if(s.fanAt.length&&s.dist>=s.fanAt[0]){s.fanAt.shift();s.fans.push({x:W+50,k:s.fanAt.length?'npcC':'npcA',say:s.fanAt.length?'Cố lên anh Hải!':'Hội mình ủng hộ anh!'})}
-      for(let i=s.fans.length;i--;){if(s.end<2)s.fans[i].x-=s.sp*dt;if(s.fans[i].x<-90)s.fans.splice(i,1)}
       if(s.end===1){s.bx-=s.sp*dt;if(s.bx<300){s.bx=300;s.end=2;s.sp=0}}
       if(s.end===2&&s.y>=GY){s.et+=dt;if(s.et>.5&&!s.over){s.over=1;G.st.hearts=s.hearts;win()}}
       s.vy+=2300*dt;s.y+=s.vy*dt;if(s.y>=GY){s.y=GY;s.vy=0;s.j=0}
@@ -626,7 +624,6 @@ function Runner(win,fail){
       const run=s.end<2,ph=Math.floor(s.t*9)%2;
       if(BIKE){const bp=s.inv>.75?'bikehit':air?'bikejump':run?'bike':'bikestop';drawChar('groom',bp,'happy',s.x,s.y+(bp==='bike'?Math.sin(s.t*45)*1.2:0),128,{alpha:blink?.35:1,rot:bp==='bikehit'?Math.sin(s.t*30)*.08:air?-.06:0})}
       else drawChar('groom',s.inv>.75?'stand':air?'jump':run?(ph?'run1':'run2'):'stand',s.inv>.75?'shock':'happy',s.x,s.y+(run&&!air?(ph?-3:0):0),112,{alpha:blink?.35:1,rot:run&&!air?(ph?.05:-.03):0});
-      for(const f of s.fans){shadow(f.x,GY+36,30);drawChar(f.k,'cheer','happy',f.x,GY+36-Math.abs(Math.sin(t*7))*5,108);if(f.x>50&&f.x<W-40)bubble(f.x,GY+36-118,f.say)}
       topBar(0);
       pill(12,54,154,34);for(let i=0;i<3;i++)heart(32+i*26,71,22,i<s.lives?'#fb3570':'rgba(143,24,48,.2)');txt('× '+s.hearts,128,71,17,'#8f1830');
       pill(174,54,154,34);meter(186,66,96,10,s.dist/s.goal);headIcon('bride','shy',308,71,26);
@@ -768,7 +765,7 @@ addEventListener('keyup',e=>{if(e.key==='ArrowLeft')K.l=0;if(e.key==='ArrowRight
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&scene&&scene.game&&!scene.chat&&!paused&&$('hud').classList.contains('on'))$('bPause').click()});
 
 /* ---------- loop ---------- */
-for(const[w,p,f]of[['groom','stand','normal'],['groom','run1','happy'],['groom','cheer','happy'],['groom','kneel','shy'],['groom','stand','shock'],['groom','stand','kiss'],['groom','stand','thumb'],['groom','stand','rose'],['bride','stand','normal'],['bride','stand','shy'],['bride','stand','angry'],['bride','stand','happy'],['bride','stand','kiss'],['bride','stand','wink'],['bride','stand','excited'],['bride','stand','toss'],['dad','stand','normal'],['dad','stand','happy'],['dad','stand','nervous'],['mom','stand','normal'],['mom','stand','happy'],['mom','stand','nervous'],['npcA','stand','happy'],['npcA','cheer','happy'],['npcB','stand','happy'],['npcB','cheer','happy'],['npcC','cheer','happy'],['groom','bow','normal']])spr(w,p,f);
+for(const[w,p,f]of[['groom','stand','normal'],['groom','run1','happy'],['groom','cheer','happy'],['groom','kneel','shy'],['groom','stand','shock'],['groom','stand','kiss'],['groom','stand','thumb'],['groom','stand','rose'],['bride','stand','normal'],['bride','stand','shy'],['bride','stand','angry'],['bride','stand','happy'],['bride','stand','kiss'],['bride','stand','wink'],['bride','stand','excited'],['bride','stand','toss'],['dad','stand','normal'],['dad','stand','happy'],['dad','stand','nervous'],['mom','stand','normal'],['mom','stand','happy'],['mom','stand','nervous'],['groom','bow','normal']])spr(w,p,f);
 function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
   if(!paused){T+=dt;if(scene&&scene.update)scene.update(dt);stepP(dt)}
   c.setTransform(dpr,0,0,dpr,0,0);
