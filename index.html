@@ -148,7 +148,10 @@ const LOOK = {
   groom: { hair: '#2a1b16', style: 'boy', outfit: 'suit' },
   bride: { hair: '#3a2219', style: 'long', outfit: 'gown' },
   dad:   { hair: '#9a9592', style: 'boy', outfit: 'shirt', glasses: 1 },
-  mom:   { hair: '#2b1b18', style: 'bun', outfit: 'aodai' }
+  mom:   { hair: '#2b1b18', style: 'bun', outfit: 'aodai' },
+  npcA:  { hair: '#2a1b16', style: 'boy', outfit: 'hoi' },
+  npcB:  { hair: '#3a2219', style: 'pony', outfit: 'hoi' },
+  npcC:  { hair: '#2a1b16', style: 'boy', outfit: 'hoi', cap: 1 }
 };
 const LINE = '#4a2a2e', SKIN = '#ffe1cc', SKIN2 = '#f7c9ad';
 
@@ -160,11 +163,11 @@ function chibiSVG(who, pose = 'stand', face = 'normal') {
   const S = `stroke="${LINE}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
 
   // ---------- legs ----------
-  const legCol = L.outfit === 'suit' ? '#1a2340' : L.outfit === 'shirt' ? '#5a4a3c' : '#fff';
+  const legCol = L.outfit === 'suit' ? '#1a2340' : L.outfit === 'shirt' ? '#5a4a3c' : L.outfit === 'hoi' ? '#26324f' : '#fff';
   const shoe = '#1b1416';
   const leg = (x, rot, len = 34) =>
     `<g transform="rotate(${rot} ${x + 9} 206)"><rect x="${x}" y="200" width="18" height="${len}" rx="8" fill="${legCol}" ${S}/><ellipse cx="${x + 11}" cy="${200 + len + 2}" rx="13" ry="7" fill="${shoe}" ${S}/></g>`;
-  if (L.outfit === 'suit' || L.outfit === 'shirt') {
+  if (L.outfit === 'suit' || L.outfit === 'shirt' || L.outfit === 'hoi') {
     if (kneel) {
       legs = `<rect x="70" y="228" width="44" height="18" rx="8" fill="${legCol}" ${S}/>` + // back thigh to knee on ground
         `<rect x="104" y="226" width="40" height="18" rx="8" fill="${legCol}" ${S}/>` +
@@ -178,7 +181,7 @@ function chibiSVG(who, pose = 'stand', face = 'normal') {
   }
 
   // ---------- arms ----------
-  const sleeve = { suit: '#1f2a4a', shirt: '#7fa7c9', gown: SKIN, aodai: '#c2243d' }[L.outfit];
+  const sleeve = { suit: '#1f2a4a', shirt: '#7fa7c9', gown: SKIN, aodai: '#c2243d', hoi: '#2f7fd0' }[L.outfit];
   const arm = (side, rot) => {
     const x = side < 0 ? 58 : 124, px = side < 0 ? 67 : 133;
     return `<g transform="rotate(${rot} ${px} ${156 + dy})"><rect x="${x}" y="${152 + dy}" width="18" height="44" rx="9" fill="${sleeve}" ${S}/><circle cx="${x + 9}" cy="${198 + dy}" r="9" fill="${SKIN}" ${S}/></g>`;
@@ -202,6 +205,10 @@ function chibiSVG(who, pose = 'stand', face = 'normal') {
   } else if (L.outfit === 'shirt') {
     body = `<path d="M68 ${150 + dy} Q100 ${142 + dy} 132 ${150 + dy} L134 ${210 + dy} Q100 ${216 + dy} 66 ${210 + dy}Z" fill="#9cc0de" ${S}/>` +
       `<path d="M90 ${148 + dy} L100 ${164 + dy} L110 ${148 + dy}" fill="none" ${S}/><path d="M100 ${164 + dy} V${210 + dy}" stroke="${LINE}" stroke-width="2"/>`;
+  } else if (L.outfit === 'hoi') {
+    body = `<path d="M68 ${150 + dy} Q100 ${142 + dy} 132 ${150 + dy} L134 ${210 + dy} Q100 ${216 + dy} 66 ${210 + dy}Z" fill="#2f7fd0" ${S}/>` +
+      `<path d="M86 ${148 + dy} L100 ${162 + dy} L114 ${148 + dy} L108 ${158 + dy} L100 ${166 + dy} L92 ${158 + dy}Z" fill="#fff" ${S}/><path d="M100 ${166 + dy} V${210 + dy}" stroke="#1d5ea3" stroke-width="2"/>` +
+      `<circle cx="118" cy="${172 + dy}" r="6" fill="#ffd84a" stroke="#1d5ea3" stroke-width="2"/>`;
   } else if (L.outfit === 'gown') {
     body = `<path d="M78 ${178} Q100 ${172} 122 ${178} L160 248 Q100 262 40 248Z" fill="#fffafb" ${S}/>` +
       `<path d="M70 236 Q85 244 100 240 Q115 244 130 236" fill="none" stroke="#f2c7d1" stroke-width="2.5"/>` +
@@ -243,6 +250,8 @@ function chibiSVG(who, pose = 'stand', face = 'normal') {
     back += `<path d="M36 ${hy + 4} Q28 ${hy - 70} 100 ${hy - 72} Q172 ${hy - 70} 164 ${hy + 4} L170 ${hy + 100} Q150 ${hy + 116} 128 ${hy + 100} L72 ${hy + 100} Q50 ${hy + 116} 30 ${hy + 100}Z" fill="${hair}" ${S}/>`;
   } else if (L.style === 'bun') {
     back += `<circle cx="100" cy="${hy - 62}" r="22" fill="${hair}" ${S}/>`;
+  } else if (L.style === 'pony') {
+    back += `<path d="M150 ${hy - 40} Q190 ${hy - 10} 176 ${hy + 50} Q166 ${hy + 70} 156 ${hy + 52} Q168 ${hy + 10} 140 ${hy - 20}Z" fill="${hair}" ${S}/><circle cx="150" cy="${hy - 34}" r="7" fill="#fb3570" ${S}/>`;
   }
   // ears
   head += `<ellipse cx="40" cy="${hy + 8}" rx="9" ry="12" fill="${SKIN}" ${S}/><ellipse cx="160" cy="${hy + 8}" rx="9" ry="12" fill="${SKIN}" ${S}/>`;
@@ -261,6 +270,8 @@ function chibiSVG(who, pose = 'stand', face = 'normal') {
       `<g transform="translate(58 ${hy - 44})"><circle r="9" fill="#fff" ${S}/><circle r="4" fill="#f5c542"/></g>` +
       `<g transform="translate(76 ${hy - 56})"><circle r="8" fill="#ffd1dc" ${S}/><circle r="3.5" fill="#d81b3f"/></g>` +
       `<g transform="translate(44 ${hy - 26})"><circle r="7" fill="#d81b3f" ${S}/><circle r="3" fill="#ffd1dc"/></g>`;
+  } else if (L.style === 'pony') {
+    head += `<path d="M40 ${hy + 10} Q36 ${hy - 58} 100 ${hy - 62} Q164 ${hy - 58} 160 ${hy + 10} Q152 ${hy - 26} 128 ${hy - 34} Q118 ${hy - 14} 92 ${hy - 12} Q104 ${hy - 22} 104 ${hy - 36} Q76 ${hy - 18} 54 ${hy - 18} Q44 ${hy - 6} 40 ${hy + 10}Z" fill="${hair}" ${S}/>`;
   } else { // bun
     head += `<path d="M40 ${hy + 4} Q38 ${hy - 58} 100 ${hy - 62} Q162 ${hy - 58} 160 ${hy + 4} Q150 ${hy - 30} 100 ${hy - 34} Q50 ${hy - 30} 40 ${hy + 4}Z" fill="${hair}" ${S}/>` +
       `<path d="M100 ${hy - 62} V${hy - 34}" stroke="#4a3430" stroke-width="2"/>`;
@@ -294,6 +305,7 @@ function chibiSVG(who, pose = 'stand', face = 'normal') {
     eyes = eye(ex1) + eye(ex2);
     mouth = `<path d="M90 ${ey + 22} Q100 ${ey + 32} 110 ${ey + 22}" fill="none" stroke="${LINE}" stroke-width="3.5" stroke-linecap="round"/>`;
   }
+  if (L.cap) extra += `<path d="M40 ${hy - 8} Q40 ${hy - 74} 100 ${hy - 76} Q160 ${hy - 74} 160 ${hy - 8} Q100 ${hy - 26} 40 ${hy - 8}Z" fill="#2f7fd0" ${S}/><path d="M40 ${hy - 10} Q20 ${hy - 6} 14 ${hy + 2} Q50 ${hy + 4} 70 ${hy - 14}Z" fill="#1d5ea3" ${S}/><circle cx="100" cy="${hy - 50}" r="8" fill="#ffd84a"/>`;
   if (L.glasses) extra += `<g fill="none" stroke="#3a3030" stroke-width="3"><rect x="60" y="${ey - 14}" width="32" height="26" rx="8"/><rect x="108" y="${ey - 14}" width="32" height="26" rx="8"/><path d="M92 ${ey - 2} H108"/></g>`;
   const ch = `<ellipse cx="64" cy="${ey + 20}" rx="12" ry="7" fill="#ff7f9c" opacity="${blush}"/><ellipse cx="136" cy="${ey + 20}" rx="12" ry="7" fill="#ff7f9c" opacity="${blush}"/>`;
   head += ch + eyes + mouth + extra;
@@ -305,7 +317,7 @@ function chibiSVG(who, pose = 'stand', face = 'normal') {
 </script>
 <script>
 {
-const ART={"groom_stand":{"f":1.004,"u":"assets/groom_stand.webp"},"groom_run":{"f":0.98,"u":"assets/groom_run.webp"},"groom_cheer":{"f":1.004,"u":"assets/groom_cheer.webp"},"groom_kneel":{"f":0.917,"u":"assets/groom_kneel.webp"},"groom_kiss":{"f":1.004,"u":"assets/groom_kiss.webp"},"groom_thumb":{"f":1.002,"u":"assets/groom_thumb.webp"},"groom_shock":{"f":1.0,"u":"assets/groom_shock.webp"},"groom_rose":{"f":1.002,"u":"assets/groom_rose.webp"},"bride_stand":{"f":1.009,"u":"assets/bride_stand.webp"},"bride_shy":{"f":1.0,"u":"assets/bride_shy.webp"},"bride_angry":{"f":1.002,"u":"assets/bride_angry.webp"},"bride_happy":{"f":1.0,"u":"assets/bride_happy.webp"},"bride_kiss":{"f":0.998,"u":"assets/bride_kiss.webp"},"bride_wink":{"f":1.0,"u":"assets/bride_wink.webp"},"bride_excited":{"f":1.0,"u":"assets/bride_excited.webp"},"bride_toss":{"f":1.0,"u":"assets/bride_toss.webp"},"dad_stand":{"f":1.004,"u":"assets/dad_stand.webp"},"dad_happy":{"f":1.004,"u":"assets/dad_happy.webp"},"dad_worry":{"f":0.996,"u":"assets/dad_worry.webp"},"mom_stand":{"f":1.0,"u":"assets/mom_stand.webp"},"mom_happy":{"f":1.0,"u":"assets/mom_happy.webp"},"mom_worry":{"f":1.0,"u":"assets/mom_worry.webp"},"bike_ride":{"f":0.995,"u":"assets/bike_ride.webp"},"bike_jump":{"f":1.018,"u":"assets/bike_jump.webp"},"bike_shock":{"f":0.984,"u":"assets/bike_shock.webp"},"bike_stop":{"f":1.005,"u":"assets/bike_stop.webp"}};
+const ART={"groom_stand":{"f":1.004,"u":"assets/groom_stand.webp"},"groom_run":{"f":0.98,"u":"assets/groom_run.webp"},"groom_cheer":{"f":1.004,"u":"assets/groom_cheer.webp"},"groom_kneel":{"f":0.917,"u":"assets/groom_kneel.webp"},"groom_kiss":{"f":1.004,"u":"assets/groom_kiss.webp"},"groom_thumb":{"f":1.002,"u":"assets/groom_thumb.webp"},"groom_shock":{"f":1.0,"u":"assets/groom_shock.webp"},"groom_rose":{"f":1.002,"u":"assets/groom_rose.webp"},"bride_stand":{"f":1.009,"u":"assets/bride_stand.webp"},"bride_shy":{"f":1.0,"u":"assets/bride_shy.webp"},"bride_angry":{"f":1.002,"u":"assets/bride_angry.webp"},"bride_happy":{"f":1.0,"u":"assets/bride_happy.webp"},"bride_kiss":{"f":0.998,"u":"assets/bride_kiss.webp"},"bride_wink":{"f":1.0,"u":"assets/bride_wink.webp"},"bride_excited":{"f":1.0,"u":"assets/bride_excited.webp"},"bride_toss":{"f":1.0,"u":"assets/bride_toss.webp"},"dad_stand":{"f":1.004,"u":"assets/dad_stand.webp"},"dad_happy":{"f":1.004,"u":"assets/dad_happy.webp"},"dad_worry":{"f":0.996,"u":"assets/dad_worry.webp"},"mom_stand":{"f":1.0,"u":"assets/mom_stand.webp"},"mom_happy":{"f":1.0,"u":"assets/mom_happy.webp"},"mom_worry":{"f":1.0,"u":"assets/mom_worry.webp"},"bike_ride":{"f":0.995,"u":"assets/bike_ride.webp"},"bike_jump":{"f":1.018,"u":"assets/bike_jump.webp"},"bike_shock":{"f":0.984,"u":"assets/bike_shock.webp"},"bike_stop":{"f":1.005,"u":"assets/bike_stop.webp"},"npcA_stand":{"f":0.994,"u":"assets/npcA_stand.webp"},"npcB_stand":{"f":1.009,"u":"assets/npcB_stand.webp"},"npcC_stand":{"f":1.001,"u":"assets/npcC_stand.webp"},"npcA_happy":{"f":0.994,"u":"assets/npcA_happy.webp"},"npcB_happy":{"f":1.003,"u":"assets/npcB_happy.webp"},"npcC_happy":{"f":0.999,"u":"assets/npcC_happy.webp"},"groom_bow":{"f":0.96,"u":"assets/groom_bow.webp"}};
 const ASSETS={"bg_city":{"u":"assets/bg_city.webp","gy":0.885,"pan":1,"split":0.815},"bg_date":{"u":"assets/bg_date.webp","gy":0.86},"bg_room":{"u":"assets/bg_room.webp","gy":0.8},"bg_night":{"u":"assets/bg_night.webp","gy":0.86},"it_banana":{"u":"assets/it_banana.webp"},"it_basket":{"u":"assets/it_basket.webp"},"it_bear":{"u":"assets/it_bear.webp"},"it_bomb":{"u":"assets/it_bomb.webp"},"it_bubble":{"u":"assets/it_bubble.webp"},"it_cake":{"u":"assets/it_cake.webp"},"it_clock":{"u":"assets/it_clock.webp"},"it_cone":{"u":"assets/it_cone.webp"},"it_cup":{"u":"assets/it_cup.webp"},"it_flower":{"u":"assets/it_flower.webp"},"it_heart":{"u":"assets/it_heart.webp"},"it_phone":{"u":"assets/it_phone.webp"},"it_rose":{"u":"assets/it_rose.webp"},"it_table":{"u":"assets/it_table.webp"},"it_tea":{"u":"assets/it_tea.webp"},"it_teapot":{"u":"assets/it_teapot.webp"}};
 const W=400,H=640,GY=552;const BIKE=!!ART.bike_ride;
 const $=id=>document.getElementById(id);
@@ -315,14 +327,15 @@ const resize=()=>{dpr=Math.min(3,window.devicePixelRatio||1);cv.width=Math.round
 resize();addEventListener('resize',resize);
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const FONT='"Baloo 2","Be Vietnam Pro",sans-serif';
-const NAMES={groom:'Hồng Hải',bride:'Hoàng Oanh',dad:'Bố vợ',mom:'Mẹ vợ'};
+const NAMES={groom:'Hồng Hải',bride:'Hoàng Oanh',dad:'Bố vợ',mom:'Mẹ vợ',npcA:'Anh đồng nghiệp ở Hội',npcB:'Chị đồng nghiệp ở Hội',npcC:'Bạn tình nguyện viên'};
 const REAL={groom:'assets/real_groom.webp',bride:'assets/real_bride.webp'};for(const k in REAL)new Image().src=REAL[k];
 
 /* ---------- sprites ---------- */
 function artKey(who,pose,face){
-  if(who==='groom'){if(pose&&pose.startsWith('bike'))return{bike:'bike_ride',bikejump:'bike_jump',bikehit:'bike_shock',bikestop:'bike_stop'}[pose];if(pose==='kneel')return'groom_kneel';if(pose==='cheer'||pose==='jump')return'groom_cheer';if(pose&&pose.startsWith('run'))return'groom_run';
+  if(who==='groom'){if(pose&&pose.startsWith('bike'))return{bike:'bike_ride',bikejump:'bike_jump',bikehit:'bike_shock',bikestop:'bike_stop'}[pose];if(pose==='kneel')return'groom_kneel';if(pose==='bow'&&ART.groom_bow)return'groom_bow';if(pose==='cheer'||pose==='jump')return'groom_cheer';if(pose&&pose.startsWith('run'))return'groom_run';
     return{shock:'groom_shock',nervous:'groom_shock',kiss:'groom_kiss',thumb:'groom_thumb',rose:'groom_rose'}[face]||'groom_stand'}
   if(who==='bride')return{angry:'bride_angry',shy:'bride_shy',nervous:'bride_shy',happy:'bride_happy',kiss:'bride_kiss',wink:'bride_wink',excited:'bride_excited',toss:'bride_toss'}[face]||(pose==='cheer'?'bride_happy':'bride_stand');
+  if(who.startsWith('npc'))return who+'_'+(face==='happy'||pose==='cheer'?'happy':'stand');
   if(who==='dad'||who==='mom')return who+'_'+({happy:'happy',nervous:'worry',angry:'worry',shock:'worry'}[face]||'stand');
   return null;
 }
@@ -344,6 +357,9 @@ function drawChar(who,pose,face,x,y,h,o={}){
   c.drawImage(s.cv,-w/2,-hh,w,hh);
   c.restore();
 }
+function drawBow(x,y,h,ang){const sp=spr('groom','stand','normal');if(!sp.ready)return;const hh=h*sp.f,w=hh*sp.w/sp.h,pw=.72,py=y-hh*(1-pw);
+  c.save();c.beginPath();c.rect(x-w,py-1,w*2,y-py+4);c.clip();c.drawImage(sp.cv,x-w/2,y-hh,w,hh);c.restore();
+  c.save();c.translate(x,py);c.rotate(ang);c.beginPath();c.rect(-w,-hh*pw-12,w*2,hh*pw+14);c.clip();c.drawImage(sp.cv,-w/2,-hh*pw,w,hh);c.restore()}
 function shadow(x,y,w){c.fillStyle='rgba(70,10,30,.18)';c.beginPath();c.ellipse(x,y,w,w*.2,0,0,7);c.fill()}
 function headIcon(who,face,x,y,s){const sp=spr(who,'stand',face);if(!sp.ready)return;const sw=sp.w*.8,sh=sp.h*(sp.art?.42:.62);c.save();c.beginPath();c.arc(x,y,s/2,0,7);c.fillStyle='#ffd9e1';c.fill();c.lineWidth=2.5;c.strokeStyle='#fb3570';c.stroke();c.clip();c.drawImage(sp.cv,sp.w*.1,sp.h*(sp.art?.02:0),sw,sh,x-s*.6,y-s*.55,s*1.2,s*1.2*sh/sw);c.restore()}
 
@@ -484,8 +500,8 @@ $('bSnd').onclick=()=>{muted=!muted;sndIcon();if(!muted)sfx('tap')};
 const CH=[
  {n:'Tiếng sét ái tình',bg:'city',
   how:(BIKE?'Anh Hải phóng R15 tới gặp Oanh! Chạm màn hình để bốc đầu nhảy, chạm thêm lần nữa khi đang bay để nhảy cao hơn.':'Chạm màn hình để nhảy, chạm thêm lần nữa khi đang bay để nhảy cao hơn.')+' Nhặt tim, né cọc giao thông, vỏ chuối và đừng nhảy trúng bong bóng "Đã xem". Tới được chỗ Oanh là qua màn!',
-  cast:{groom:{x:140,pose:'stand',face:'normal'}},
-  pre:[['','','Sài Gòn một chiều đầy nắng, có chàng trai tên Bùi Hữu Hồng Hải.'],['','','Bỗng một nụ cười ở phía xa làm tim anh lỡ mất một nhịp...'],['groom','happy',BIKE?'Là cô ấy! Lên R15 phóng tới làm quen liền!':'Là cô ấy! Phải chạy tới làm quen bằng được!',BIKE?'bike':'run1']],
+  cast:{npcA:{x:64,pose:'stand',face:'happy',dy:36,h:160},groom:{x:200,pose:'stand',face:'normal',dy:36},npcB:{x:338,pose:'stand',face:'happy',dy:36,h:160}},
+  pre:[['','','Sài Gòn một chiều đầy nắng. Bùi Hữu Hồng Hải, cán bộ Hội Liên hiệp Thanh niên TP.HCM, vừa xong một ngày làm việc.'],['npcA','happy','Anh Hải ơi, đi tình nguyện khắp nơi rồi, bao giờ mới "tình nguyện" làm chồng ai đây?'],['npcB','happy','Đúng đó! Cả Hội đang chờ ăn cưới anh nè!'],['groom','shy','Từ từ mà... duyên tới thì tới thôi.'],['','','Đúng lúc đó, một nụ cười ở phía xa làm tim anh lỡ mất một nhịp...'],['groom','happy',BIKE?'Là cô ấy! Lên R15 phóng tới làm quen liền!':'Là cô ấy! Phải chạy tới làm quen bằng được!',BIKE?'bike':'run1']],
   post:[['groom','normal','Chào bạn... mình là Hải. Cho mình xin Zalo được không?'],['bride','shy','Ơ... mình là Oanh. Nè, quét mã đi.'],['','','Có Zalo rồi! Nhưng từ "có Zalo" tới "có người yêu" còn cả một chặng đường...']],
   castPost:{groom:BIKE?{x:122,pose:'bikestop',face:'normal',h:150}:{x:130,pose:'stand',face:'shock'},bride:{x:296,pose:'stand',face:'shy',dy:36}},game:Runner},
  {n:'Nhắn tin thả thính',bg:'room',
@@ -534,7 +550,7 @@ function hideAll(){for(const o of ovs)$(o).classList.remove('on');$('hud').class
 function card(tag,title,text,btns,extra){$('ctag').textContent=tag;$('ctitle').textContent=title;$('ctext').textContent=text;const ex=$('cextra');ex.innerHTML='';if(extra)ex.appendChild(extra);const b=$('cbtns');b.innerHTML='';for(const[l,f,cls]of btns){const e=document.createElement('button');e.className='btn '+(cls||'');e.textContent=l;e.onclick=()=>{sfx('tap');f()};b.appendChild(e)}$('card').classList.add('on')}
 const hideCard=()=>$('card').classList.remove('on');
 
-function stageScene(bg,cast){const cs=cast;return{cs,draw(t){BG[bg](0,t);for(const k in cs){const o=cs[k],gy=GY+(o.dy||0);shadow(o.x,gy,o.pose==='kneel'?50:42);drawChar(k,o.pose,o.face,o.x,gy+(o.pose==='kneel'?0:Math.sin(t*2.6+o.x)*1.2),o.h||(k==='dad'||k==='mom'?176:190))}}}}
+function stageScene(bg,cast){const cs=cast;return{cs,draw(t){BG[bg](0,t);for(const k in cs){if(cs[k].hide)continue;const o=cs[k],gy=GY+(o.dy||0);shadow(o.x,gy,o.pose==='kneel'?50:42);drawChar(k,o.pose,o.face,o.x,gy+(o.pose==='kneel'?0:Math.sin(t*2.6+o.x)*1.2),o.h||(k==='dad'||k==='mom'?176:190))}}}}
 function story(bg,cast,lines,done){
   const cs=JSON.parse(JSON.stringify(cast));scene=stageScene(bg,cs);
   if(!lines||!lines.length){done&&done();return}
@@ -542,8 +558,9 @@ function story(bg,cast,lines,done){
   const next=()=>{
     if(tm){clearInterval(tm);tm=null;$('dtext').textContent=full;return}
     i++;if(i>=lines.length){dlg.classList.remove('on');dlg.onclick=null;G.adv=null;done&&done();return}
-    const[who,face,text,pose]=lines[i];
-    if(who&&cs[who]){cs[who].face=face;if(pose){cs[who].pose=pose;if(pose.startsWith('bike'))cs[who].h=150}}
+    const[who,face,text,pose,show]=lines[i];
+    for(const k of(show||[]).concat(who&&cs[who]&&cs[who].hide?[who]:[]))if(cs[k]&&cs[k].hide){delete cs[k].hide;burst(cs[k].x,GY-90,12);sfx('ok')}
+    if(who&&cs[who]){cs[who].face=face;if(pose){cs[who].pose=pose;if(pose.startsWith('bike')){cs[who].h=150;cs[who].dy=0}}}
     dlg.classList.toggle('nar',!who);$('dname').textContent=NAMES[who]||'';
     if(who){const r=!!REAL[who];$('dimg').src=r?REAL[who]:spr(who,'stand',face).url;$('dimg').classList.toggle('real',r)}
     full=text;let n=0;$('dtext').textContent='';sfx('blip');
@@ -573,8 +590,9 @@ function titleScene(){const hs=[];return{update(dt){if(Math.random()<dt*2.4)hs.p
 
 /* ===== Chapter 1: runner ===== */
 function Runner(win,fail){
-  const s={x:BIKE?104:96,y:GY,vy:0,j:0,dist:0,goal:location.hash==='#testshort'?900:5600,sp:230,off:0,lives:3,inv:0,hearts:0,obs:[],its:[],ot:1.6,it:.8,end:0,et:0,bx:W+90,t:0,over:0};
+  const s={fans:[],fanAt:[1500,3300],x:BIKE?104:96,y:GY,vy:0,j:0,dist:0,goal:location.hash==='#testshort'?900:5600,sp:230,off:0,lives:3,inv:0,hearts:0,obs:[],its:[],ot:1.6,it:.8,end:0,et:0,bx:W+90,t:0,over:0};
   const hb=()=>BIKE?{x:s.x-42,y:s.y-90,w:84,h:86}:{x:s.x-17,y:s.y-82,w:34,h:78};if(BIKE)sfx('vroom');
+  if(window.__G)window.__G.run=s;
   const ov=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
   return{game:1,
     down(){if(s.end||s.over)return;if(s.j<2){s.vy=s.j?-650:-760;s.j++;sfx(BIKE?'vroom':'jump');burst(s.x,s.y,3,'spark')}},
@@ -586,6 +604,8 @@ function Runner(win,fail){
         s.it-=dt;if(s.it<=0&&s.dist<s.goal-300){const hy=pick([GY-46,GY-110,GY-110,GY-175]);const n=Math.random()<.35?3:1;for(let i=0;i<n;i++)s.its.push({x:W+30+i*34,y:hy-(n>1?Math.sin(i/2*3.14)*24:0)});s.it=rnd(.7,1.3)}
         if(s.dist>=s.goal){s.end=1}
       }
+      if(s.fanAt.length&&s.dist>=s.fanAt[0]){s.fanAt.shift();s.fans.push({x:W+50,k:s.fanAt.length?'npcC':'npcA',say:s.fanAt.length?'Cố lên anh Hải!':'Hội mình ủng hộ anh!'})}
+      for(let i=s.fans.length;i--;){if(s.end<2)s.fans[i].x-=s.sp*dt;if(s.fans[i].x<-90)s.fans.splice(i,1)}
       if(s.end===1){s.bx-=s.sp*dt;if(s.bx<300){s.bx=300;s.end=2;s.sp=0}}
       if(s.end===2&&s.y>=GY){s.et+=dt;if(s.et>.5&&!s.over){s.over=1;G.st.hearts=s.hearts;win()}}
       s.vy+=2300*dt;s.y+=s.vy*dt;if(s.y>=GY){s.y=GY;s.vy=0;s.j=0}
@@ -606,6 +626,7 @@ function Runner(win,fail){
       const run=s.end<2,ph=Math.floor(s.t*9)%2;
       if(BIKE){const bp=s.inv>.75?'bikehit':air?'bikejump':run?'bike':'bikestop';drawChar('groom',bp,'happy',s.x,s.y+(bp==='bike'?Math.sin(s.t*45)*1.2:0),128,{alpha:blink?.35:1,rot:bp==='bikehit'?Math.sin(s.t*30)*.08:air?-.06:0})}
       else drawChar('groom',s.inv>.75?'stand':air?'jump':run?(ph?'run1':'run2'):'stand',s.inv>.75?'shock':'happy',s.x,s.y+(run&&!air?(ph?-3:0):0),112,{alpha:blink?.35:1,rot:run&&!air?(ph?.05:-.03):0});
+      for(const f of s.fans){shadow(f.x,GY+36,30);drawChar(f.k,'cheer','happy',f.x,GY+36-Math.abs(Math.sin(t*7))*5,108);if(f.x>50&&f.x<W-40)bubble(f.x,GY+36-118,f.say)}
       topBar(0);
       pill(12,54,154,34);for(let i=0;i<3;i++)heart(32+i*26,71,22,i<s.lives?'#fb3570':'rgba(143,24,48,.2)');txt('× '+s.hearts,128,71,17,'#8f1830');
       pill(174,54,154,34);meter(186,66,96,10,s.dist/s.goal);headIcon('bride','shy',308,71,26);
@@ -664,10 +685,10 @@ function Catch(win,fail){
 function Timing(win,fail){
   const TK=[{n:'Rót trà mời bố mẹ',w:.24,sp:.85,ok:'Trà thơm quá!',who:'dad'},{n:'Cúi chào thật lễ phép',w:.17,sp:1.2,ok:'Ngoan ghê!',who:'mom'},{n:'Trả lời: "Bao giờ cưới?"',w:.12,sp:1.6,ok:'Dạ, tháng 12 này ạ!',who:'groom'}];
   const s={k:0,p:0,d:1,z:.4,ph:'aim',pt:0,hap:40,say:'',sw:'',st:0,pf:'normal',gf:'normal'};
-  const nz=()=>{s.z=rnd(.06,.94-TK[s.k].w)};nz();
+  const nz=()=>{s.z=rnd(.06,.94-TK[s.k].w)};nz();if(window.__G)window.__G.tim=s;
   return{game:1,
     down(){if(s.ph!=='aim')return;const T=TK[s.k];
-      if(s.p>=s.z&&s.p<=s.z+T.w){s.ph='ok';s.pt=0;s.hap=Math.min(100,s.hap+20);s.say=T.ok;s.sw=T.who;s.st=1.5;s.pf='happy';s.gf='thumb';sfx('ok');burst(T.who==='groom'?96:T.who==='dad'?262:344,GY-170,10)}
+      if(s.p>=s.z&&s.p<=s.z+T.w){s.ph='ok';s.pt=0;s.hap=Math.min(100,s.hap+20);s.say=T.ok;s.sw=T.who;s.st=1.5;s.pf='happy';s.gf=s.k===2?'happy':'normal';sfx('ok');burst(T.who==='groom'?96:T.who==='dad'?262:344,GY-170,10)}
       else{s.ph='bad';s.pt=0;s.hap=Math.max(0,s.hap-10);s.say=pick(['Ối, run tay quá...','Lệch mất rồi!','Bình tĩnh, bình tĩnh...']);s.sw='groom';s.st=1;s.pf='nervous';s.gf='shock';sfx('hurt');shake(6);
         if(s.hap<=0){s.ph='over';setTimeout(()=>fail('Hai bác chưa hài lòng lắm. Hít thở sâu rồi thử lại nha!'),700)}}},
     update(dt){const T=TK[s.k];s.st-=dt;
@@ -677,9 +698,13 @@ function Timing(win,fail){
     draw(t){bgRoom();const T=TK[s.k];
       const pour=s.k===0&&s.ph==='ok';
       if(AS.it_table){const th=imgH('table',128),top=GY+2-th*.9;drawImg('table',176,GY+2,128,'b');
-        c.save();c.translate(pour?188:150,pour?top-40:top-imgH('teapot',54)/2+2);c.rotate(pour?.65:0);drawImg('teapot',0,0,54);c.restore();
-        if(pour){c.strokeStyle='#c9862f';c.lineWidth=3;c.beginPath();c.moveTo(212,top-44);c.quadraticCurveTo(216,top-24,214,top-6);c.stroke()}
-        drawImg('cup',198,top+4,28,'b');drawImg('cup',222,top+4,28,'b')}
+        // teapot: spout turned towards the cups, lifted and tilted while pouring
+        const tw=54,tph=imgH('teapot',tw),u=pour?Math.min(1,s.pt/.45):0,bk=pour&&s.pt>1.2?Math.min(1,(s.pt-1.2)/.35):0,e=u*u*(3-2*u)*(1-bk),ang=.8*e;
+        const lx=tw*.49,ly=tph*.27-tph/2,rx=lx*Math.cos(ang)-ly*Math.sin(ang),ry=lx*Math.sin(ang)+ly*Math.cos(ang);
+        const cx=150+(198-rx-150)*e,cy=(top-tph/2+2)+((top-36-ry)-(top-tph/2+2))*e;
+        c.save();c.translate(cx,cy);c.rotate(ang);c.scale(-1,1);drawImg('teapot',0,0,tw);c.restore();
+        drawImg('cup',198,top+4,28,'b');drawImg('cup',222,top+4,28,'b');
+        if(pour&&s.pt>.42&&s.pt<1.25){const tx=cx+rx,ty=cy+ry;c.strokeStyle='rgba(201,138,58,.95)';c.lineWidth=3.5;c.lineCap='round';c.beginPath();c.moveTo(tx,ty);c.quadraticCurveTo(tx+4,(ty+top-14)/2,198,top-13);c.stroke()}}
       else{
       c.fillStyle='#8a4a32';rr(130,GY-46,120,14,5);c.fill();c.fillStyle='#6e3825';c.fillRect(142,GY-32,10,32);c.fillRect(228,GY-32,10,32);
       c.save();c.translate(pour?196:170,pour?GY-86:GY-64);c.rotate(pour?.7:0);c.fillStyle='#f4efe6';c.strokeStyle=OL;c.lineWidth=2.5;c.beginPath();c.ellipse(0,0,20,15,0,0,7);c.fill();c.stroke();c.beginPath();c.moveTo(18,-2);c.lineTo(32,-12);c.lineTo(30,-6);c.lineTo(18,6);c.fill();c.stroke();c.beginPath();c.arc(-20,0,8,1.6,4.7);c.stroke();c.fillStyle='#b3122e';c.beginPath();c.ellipse(0,-15,8,3,0,0,7);c.fill();c.restore();
@@ -687,7 +712,7 @@ function Timing(win,fail){
       for(const x of[212,232]){c.fillStyle='#fff';c.strokeStyle=OL;c.lineWidth=2;c.beginPath();c.moveTo(x-8,GY-58);c.lineTo(x+8,GY-58);c.lineTo(x+6,GY-46);c.lineTo(x-6,GY-46);c.closePath();c.fill();c.stroke()}}
       for(const[k,x]of[['dad',262],['mom',344]]){shadow(x,GY,38);drawChar(k,'stand',s.pf,x,GY+Math.sin(t*2.6+x)*1.2,166)}
       const bow=s.k===1&&s.ph==='ok',ans=s.k===2&&s.ph==='ok';
-      shadow(96,GY,42);drawChar('groom',ans?'cheer':'stand',s.gf,96,GY,158,{rot:bow?.32:0});
+      shadow(96,GY,42);if(bow&&ART.groom_bow){const down=s.pt>.15&&s.pt<1.3;drawChar('groom',down?'bow':'stand','normal',96,GY,158)}else if(bow)drawBow(96,GY,158,.42*Math.sin(Math.PI*Math.min(1,s.pt/1.3)));else drawChar('groom',ans?'cheer':'stand',s.gf,96,GY,158);
       if(s.st>0&&s.say){const bx=s.sw==='groom'?110:s.sw==='dad'?262:330;bubble(bx,GY-(s.sw==='groom'?178:168),s.say)}
       topBar(3);
       c.fillStyle='rgba(255,246,243,.95)';rr(12,54,376,104,18);c.fill();c.strokeStyle='rgba(143,24,48,.18)';c.lineWidth=2;c.stroke();txt(`${Math.min(s.k+1,3)}/3 · ${T.n}`,200,76,18,'#8f1830');
@@ -743,7 +768,7 @@ addEventListener('keyup',e=>{if(e.key==='ArrowLeft')K.l=0;if(e.key==='ArrowRight
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&scene&&scene.game&&!scene.chat&&!paused&&$('hud').classList.contains('on'))$('bPause').click()});
 
 /* ---------- loop ---------- */
-for(const[w,p,f]of[['groom','stand','normal'],['groom','run1','happy'],['groom','cheer','happy'],['groom','kneel','shy'],['groom','stand','shock'],['groom','stand','kiss'],['groom','stand','thumb'],['groom','stand','rose'],['bride','stand','normal'],['bride','stand','shy'],['bride','stand','angry'],['bride','stand','happy'],['bride','stand','kiss'],['bride','stand','wink'],['bride','stand','excited'],['bride','stand','toss'],['dad','stand','normal'],['dad','stand','happy'],['dad','stand','nervous'],['mom','stand','normal'],['mom','stand','happy'],['mom','stand','nervous']])spr(w,p,f);
+for(const[w,p,f]of[['groom','stand','normal'],['groom','run1','happy'],['groom','cheer','happy'],['groom','kneel','shy'],['groom','stand','shock'],['groom','stand','kiss'],['groom','stand','thumb'],['groom','stand','rose'],['bride','stand','normal'],['bride','stand','shy'],['bride','stand','angry'],['bride','stand','happy'],['bride','stand','kiss'],['bride','stand','wink'],['bride','stand','excited'],['bride','stand','toss'],['dad','stand','normal'],['dad','stand','happy'],['dad','stand','nervous'],['mom','stand','normal'],['mom','stand','happy'],['mom','stand','nervous'],['npcA','stand','happy'],['npcA','cheer','happy'],['npcB','stand','happy'],['npcB','cheer','happy'],['npcC','cheer','happy'],['groom','bow','normal']])spr(w,p,f);
 function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
   if(!paused){T+=dt;if(scene&&scene.update)scene.update(dt);stepP(dt)}
   c.setTransform(dpr,0,0,dpr,0,0);
@@ -751,7 +776,7 @@ function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
   if(scene&&scene.draw)scene.draw(T);drawP();
   requestAnimationFrame(loop)}
 sndIcon();home();{const b=$('bStart');if(loaded<toLoad){b.dataset.label=b.textContent;b.dataset.wait=1;b.disabled=true;b.textContent='Đang tải '+Math.round(loaded/toLoad*100)+'%';setTimeout(()=>{if(b.dataset.wait){delete b.dataset.wait;b.disabled=false;b.textContent=b.dataset.label}},8000)}}requestAnimationFrame(loop);
-if(location.hash.startsWith('#test'))window.__G={startChapter,play,ending,G,get scene(){return scene}};
+if(location.hash.startsWith('#test'))window.__G={startChapter,play,ending,win,G,get scene(){return scene}};
 }
 </script>
 </body>
